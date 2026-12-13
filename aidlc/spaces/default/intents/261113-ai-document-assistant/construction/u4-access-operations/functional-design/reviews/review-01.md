@@ -1,0 +1,30 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Iteration:** 1
+**Date:** 2026-11-28T09:05:28Z
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u4-access-operations/functional-design/rules.md > BR18.3 and functional-spec.md > WF-H | The LM Studio probe is said to run "through the model gateway with healthProbeTimeout (2 s)". The existing `ModelGateway.isReachable()` takes no timeout and "never retries", and the gateway also has a one-chat-at-a-time queue. The design does not say how a 2 s bound is enforced. It does not say whether the probe may wait on, or hold, the chat slot. It also does not say whether the health endpoint is Spring Boot Actuator, where the built-in `db` indicator ignores `healthProbeTimeout` and DEGRADED needs a custom status mapping, or a hand-written controller. A developer would have to guess. | State the mechanism. Either add a timeout parameter or a separate probe client to the gateway contract, or bound the call with a future and a timeout. Say that the probe never takes the chat turn. Say whether Actuator is used (with a custom indicator, status order, 503 mapping, and only `health` exposed) or a custom controller at `/actuator/health`. | New |
+| R-02 | Major | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u4-access-operations/functional-design/rules.md > BR18.3 | The database is probed live on every call, and the endpoint is public with no key. An unauthenticated caller who floods `/actuator/health` can take connections from the pool shared with data endpoints, and each call can wait up to 2 s. Only the LM Studio probe is cached or shared. The "unauthenticated amplification" risk that Q1 closes for LM Studio stays open for the database. | Apply the same single-flight sharing to the database probe, so concurrent callers share one in-flight probe. Optionally add a short cache, for example 1 to 2 s. Say that the probe uses one bounded connection. Note the residual risk that the port is bound to localhost only. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u4-access-operations/functional-design/traceability.json > AC4.4.1 | AC4.4.1 requires Swagger UI to load "and list every endpoint". The trace maps it only to BR16.3, which is the exemption. No rule requires the API description to cover every `/api/v1` operation, such as health. | Add a rule or an assertion, for example a test that the description lists every controller operation. Map AC4.4.1 to it. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u4-access-operations/functional-design/functional-spec.md > Order of the request pipeline | The pipeline lists Request ID, Key check, Endpoint. The question body-size filter is said to answer before the controllers run. Its position relative to the key check is not stated, so an unauthenticated oversized body could get 413 where BR16.1 says 401. The existing key filter sits at HIGHEST_PRECEDENCE+10, and the new request-ID filter must run before it. | Add the request-ID filter and the body-size filter to the pipeline with explicit order. The request-ID filter comes first, then the key check, then the size filter. Say 401 wins over 413. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u4-access-operations/functional-design/rules.md > BR17.2 | "Every log line carries the request ID" depends on the log pattern printing the logging-context key. No rule or configuration says so, and BR17.6 would only catch it after the fact. | State the log pattern requirement, or the structured-log field, in the design. | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u4-access-operations/functional-design/rules.md > BR16.3 | The existing filter only does exact-path matching (`Set<String>`). The prefix `/swagger-ui/` is new and needs a prefix matcher on the container-normalized path. A prefix on a plain URI is safe, since `;`, `%`, backslash, `.`, `..` and empty segments are already rejected. An unknown path under the prefix, such as `GET /swagger-ui/x`, is exempt and returns 404 without a key, which discloses nothing sensitive. | Record in the design that the prefix test uses the normalized path after the plain-URI test. Add a test that an exempt-prefix path with a non-GET method, or with an encoded spelling, gets 401. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| Traceability sensor (already run by the engine) | all AC4.1.1 to AC5.2.3 targets exist in rules.md | Coverage is complete except for the thin AC4.4.1 mapping noted above. |
+| Manual check against C1 and C2 | `/actuator/health` 200 and 503, Health `db` and `lmStudio`, Problem `requestId`, and UNAUTHORIZED owned by U4 all match. The three new codes are additive. | No contract conflict. The existing `ErrorCode` enum holds the u1 to u3 subset, so the three additions are feasible. |
+| Manual check of existing code | The `security` and `operations` packages are present. The key filter is plain servlet and constant-time. Compose already publishes 127.0.0.1:8080 only. The probe goes through the `gateway` interface, so ArchUnit is not violated. | Feasible as written, apart from the findings above. |
+
+### Summary
+
+The design is internally consistent. The exemption list is fail-closed and the 401-before-404 ordering is right. The key is never logged. The health and error tables agree with BR18.1 and the ErrorCode entity. The two Major gaps are the health probe mechanism (the gateway call has no timeout, and Actuator is not decided) and the unprotected live database probe on a public endpoint. Both are fixable in code and neither is a structural flaw, so the design is READY with the two Majors recorded.

@@ -1,0 +1,19 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u6-release-docs",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12"],
+  "coverage": [
+    { "id": "NFR1", "status": "N/A", "target": "latency is measured by the evaluation command (u5); this Unit only documents that command in the README's evaluation and release sections (NFR11.4)" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.9" },
+    { "id": "NFR3", "status": "N/A", "target": "citation correctness is measured by the evaluation command (u5); this Unit has no application logic" },
+    { "id": "NFR4", "status": "N/A", "target": "answered rate is measured by the evaluation command (u5); this Unit has no application logic" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.9, NFR5.10, NFR5.11" },
+    { "id": "NFR6", "status": "N/A", "target": "the 50-PDF capacity check belongs to the service Units; this Unit adds no data path" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.22, NFR7.23, NFR7.24, NFR7.25, NFR7.26" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.24" },
+    { "id": "NFR9", "status": "OK", "target": "NFR9.4" },
+    { "id": "NFR10", "status": "OK", "target": "NFR10.3" },
+    { "id": "NFR11", "status": "OK", "target": "NFR11.3, NFR11.4" },
+    { "id": "NFR12", "status": "OK", "target": "NFR12.24, NFR12.25, NFR12.26" }
+  ]
+}

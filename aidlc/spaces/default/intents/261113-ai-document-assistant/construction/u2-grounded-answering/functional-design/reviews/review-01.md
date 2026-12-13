@@ -1,0 +1,29 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-11-15T10:43:45Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u2-grounded-answering/functional-design/functional-spec.md > WF-A steps A4, A5; rules.md > BR7.1, BR7.2, BR7.3 | The scope step needs two things the passed C3 contract does not offer. First, DocumentLibrary exposes only `existingIds(Set<UUID>)`, so nothing returns which documents are `ready`. Second, "no ready document in the whole library" has no named source: KnowledgeIndex has `isEmpty()`, but that is not the same as DocumentLibrary status. The design never says which operation answers either question, and never records an addition to C3. C3 allows additions by the extending Unit. | Name the operations used for A5. For example, record a DocumentLibrary addition `Set<UUID> readyIds(Optional<Set<UUID>> ids)`, or say that readiness is derived from chunk presence in KnowledgeIndex (u1 BR3.1). State the whole-library and selected-documents cases separately, and list the addition in the spec so U3 and U4 can see it. | New |
+| R-02 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u2-grounded-answering/functional-design/rules.md > BR9.2, BR9.1 | AC1.8.2 requires a 503 "within about" the timeout. BR9.2 bounds each call by its own timeout and BR9.1 allows gateway retries first. A question makes two calls, each possibly retried, so the worst-case latency is not bounded or stated. | State the worst-case total, such as `(retries+1) x (embedTimeout + chatTimeout)`. Or give the question an overall deadline. Or confirm the gateway retries only connection failures and not timeouts. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u2-grounded-answering/functional-design/rules.md > BR8.3 and functional-spec.md > WF-B step 2 | The label grammar is only partly defined. Cases not covered: `[S01]`, `[S 2]`, `[s2]`, `[S0]`, and a mixed bracket such as `[S1, foo]`. A developer must guess, and these tests are meant to be written before the code. | Give the exact accepted pattern (for example `S[1-9][0-9]*`, case-sensitive). Say what happens to a bracket that mixes valid labels with other text. Add these cases to the worked examples. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u2-grounded-answering/functional-design/rules.md > BR8.2 | The decline test is a substring match for `NOT_FOUND` anywhere in the reply. A correct answer that quotes a source containing that string, such as an error-code document, turns into not-found. The design chooses correctness over completeness, but it does not record this trade-off. | Record the substring trade-off as accepted. Or match the token as a whole word or the whole reply. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u2-grounded-answering/functional-design/rules.md > BR7.4, BR7.5 | The contract sets `hnsw.iterative_scan = relaxed_order`, which can return rows slightly out of order. BR7.5 requires descending score order for labelling S1..Sn, and the design does not say the service sorts the rows. The design also does not say that `score` (from `RetrievedChunk`) is cosine similarity and not distance. | State that the service re-sorts by score descending before labelling. State that `score` is similarity (1 minus cosine distance), so the 0.55 threshold has one meaning. | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u2-grounded-answering/functional-design/entities.md > AnsweringSettings.maxQuestionLength, Question.text; functional-spec.md > Configuration | `maxQuestionLength` is listed as a setting but is missing from the spec's Configuration table, and the entity says it is not configurable. "Characters" is not defined, so Java UTF-16 units and Unicode code points give different limits for emoji. | Either drop it from the settings list, or add it to the Configuration table as fixed. Define the counting unit (code points is safer). | New |
+| R-07 | Minor | aidlc/spaces/default/intents/261113-ai-document-assistant/construction/u2-grounded-answering/functional-design/functional-spec.md > WF-B | Chat replies that are empty or cut off by the output limit are not handled. A cut-off reply that still has a valid label would be returned as a full answer. | Say what happens to an empty reply (it already falls to not-found through BR8.4). Say whether a reply cut off by the length limit is treated as unavailable or as not-found. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| aidlc engine sensor-traceability --stage functional-design (traceability.json) | `{"pass":true,"gaps":[],"orphans":[],"missing_from_table":[],"missing_from_upstream_ids":[],"invalid_entries":[],"invalid_targets":[],"findings_count":0}` | Every AC1.2.1 to AC1.8.3 maps to a rule that exists. The mapping is structurally sound. The AC1.8.3 reinterpretation (Q6) is recorded and attributed to the owner, so it is not a defect. |
+
+### Summary
+
+The design is implementable and traceable. The reply-interpretation logic (WF-B) is precise and well exemplified, the outcome model is complete, and the supersession of u1 BR4.4 is explicit. One Major gap remains: the scope step relies on readiness operations that the passed C3 contract does not provide and the design does not declare as additions. That is within the READY bound of at most two Major findings. The Minor items are best fixed before test-first work begins on the label grammar.

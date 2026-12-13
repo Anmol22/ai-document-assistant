@@ -1,0 +1,19 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u5-evaluation",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "NFR1.15, NFR1.16" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.7, NFR2.8" },
+    { "id": "NFR3", "status": "OK", "target": "NFR3.7, NFR3.8" },
+    { "id": "NFR4", "status": "OK", "target": "NFR4.1" },
+    { "id": "NFR5", "status": "N/A", "target": "this Unit is a client and persists nothing; documents it uploads are deleted at the end of a run" },
+    { "id": "NFR6", "status": "N/A", "target": "the 50-PDF capacity load check belongs to the service Units; the evaluation set is 3 to 5 small samples" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.18, NFR7.19, NFR7.20, NFR7.21" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.22, NFR8.23" },
+    { "id": "NFR9", "status": "OK", "target": "NFR9.2, NFR9.3" },
+    { "id": "NFR10", "status": "OK", "target": "NFR10.2" },
+    { "id": "NFR11", "status": "OK", "target": "NFR11.2" },
+    { "id": "NFR12", "status": "OK", "target": "NFR12.19, NFR12.20, NFR12.21, NFR12.22, NFR12.23" }
+  ]
+}

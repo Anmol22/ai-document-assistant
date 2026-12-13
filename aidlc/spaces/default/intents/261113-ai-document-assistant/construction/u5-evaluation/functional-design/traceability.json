@@ -1,0 +1,26 @@
+{
+  "stage": "functional-design",
+  "unit": "u5-evaluation",
+  "upstream_ids": ["AC5.3.1", "AC5.3.2", "AC5.3.3"],
+  "coverage": [
+    { "id": "AC5.3.1", "status": "OK", "target": "BR20.1, BR22.2, BR22.3, BR24.5" },
+    { "id": "AC5.3.2", "status": "OK", "target": "BR23.2, BR24.1, BR24.2, BR24.3, BR24.4" },
+    { "id": "AC5.3.3", "status": "OK", "target": "BR25.1" }
+  ],
+  "reverse": [
+    { "id": "BR20.2", "status": "N/A", "target": "sample documents are public and authored (FR9.1 and team Testing Posture); no acceptance criterion states it" },
+    { "id": "BR20.3", "status": "N/A", "target": "offline proof of expected pages, derived from FR9.1 and NFR3 so a wrong page in the data cannot fail the service" },
+    { "id": "BR20.4", "status": "N/A", "target": "warm-up question from functional-design Q3; no acceptance criterion states it" },
+    { "id": "BR21.1", "status": "N/A", "target": "environment settings and key secrecy from ADR-005 and FR9.2" },
+    { "id": "BR21.2", "status": "N/A", "target": "preflight from ADR-005 (client of the running service); no acceptance criterion states it" },
+    { "id": "BR21.3", "status": "N/A", "target": "upload and duplicate reuse from components.md (EvaluationRunner behaviour) and FR9.2" },
+    { "id": "BR21.4", "status": "N/A", "target": "waiting for ready from FR9.2 (against the live stack)" },
+    { "id": "BR21.5", "status": "N/A", "target": "question scope from functional-design Q4" },
+    { "id": "BR21.6", "status": "N/A", "target": "library cleanup from functional-design Q4" },
+    { "id": "BR22.1", "status": "N/A", "target": "sequential asking from functional-design Q3" },
+    { "id": "BR22.4", "status": "N/A", "target": "response reading and error codes from contract C1 and C2 ownership rules" },
+    { "id": "BR23.1", "status": "N/A", "target": "timing method from NFR1 and functional-design Q3; the p95 criterion is AC5.3.2 through BR23.2" },
+    { "id": "BR24.6", "status": "N/A", "target": "could-not-run status from FR9.2; no acceptance criterion states it" },
+    { "id": "BR25.2", "status": "N/A", "target": "client-only access from ADR-005" }
+  ]
+}

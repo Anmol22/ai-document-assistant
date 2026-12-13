@@ -1,0 +1,42 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-access-operations",
+  "upstream_ids": [
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.4",
+    "AC4.4.1",
+    "AC4.4.2",
+    "AC5.1.1",
+    "AC5.1.2",
+    "AC5.2.1",
+    "AC5.2.2",
+    "AC5.2.3"
+  ],
+  "coverage": [
+    { "id": "AC4.1.1", "status": "OK", "target": "BR16.1, BR16.4" },
+    { "id": "AC4.1.2", "status": "OK", "target": "BR16.1" },
+    { "id": "AC4.1.3", "status": "OK", "target": "BR16.3" },
+    { "id": "AC4.1.4", "status": "OK", "target": "BR16.7" },
+    { "id": "AC4.4.1", "status": "OK", "target": "BR16.3" },
+    { "id": "AC4.4.2", "status": "OK", "target": "BR16.5, BR16.6" },
+    { "id": "AC5.1.1", "status": "OK", "target": "BR18.1, BR18.2, BR18.3" },
+    { "id": "AC5.1.2", "status": "OK", "target": "BR18.1, BR18.2, BR18.4" },
+    { "id": "AC5.2.1", "status": "OK", "target": "BR17.1, BR17.2" },
+    { "id": "AC5.2.2", "status": "OK", "target": "BR17.3, BR17.4, BR17.5, BR17.6" },
+    { "id": "AC5.2.3", "status": "OK", "target": "BR17.3" }
+  ],
+  "reverse": [
+    { "id": "BR16.2", "status": "N/A", "target": "constant-time key comparison from FR5.2, which has no acceptance criterion of its own" },
+    { "id": "BR18.5", "status": "N/A", "target": "health-change logging derived from NFR8 (observability); no acceptance criterion asks for it" },
+    { "id": "BR19.1", "status": "N/A", "target": "central error renderer from FR6.4 and contract C2; the cross-cutting row in the story map assigns error rendering to this Unit without a story" },
+    { "id": "BR19.2", "status": "N/A", "target": "error catalogue additions from FR6.4 and contract C2 (cross-cutting row in the story map)" },
+    { "id": "BR19.3", "status": "N/A", "target": "no internals in errors from FR6.4 (cross-cutting row in the story map)" },
+    { "id": "BR19.4", "status": "N/A", "target": "unmapped errors, unknown routes and methods from FR6.4 (cross-cutting row in the story map)" },
+    { "id": "BR5.3", "status": "N/A", "target": "u1-skeleton rule (blank key refuses startup) referenced for context" },
+    { "id": "BR5.6", "status": "N/A", "target": "u1-skeleton rule referenced for context" },
+    { "id": "BR11.2", "status": "N/A", "target": "u3-ingestion-lifecycle rule referenced for context" },
+    { "id": "BR15.5", "status": "N/A", "target": "u3-ingestion-lifecycle rule referenced for context" }
+  ]
+}

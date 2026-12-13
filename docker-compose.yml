@@ -1,0 +1,46 @@
+# The v1 stack on the owner's laptop (infrastructure-specification). LM Studio runs on the host,
+# outside Docker, and is reached at host.docker.internal. Every setting comes from .env
+# (copy .env.example to .env and fill it in; .env is never committed).
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: docassistant
+      POSTGRES_USER: ${DB_USER:?set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d docassistant"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # No port is published: only the app reaches the database.
+    restart: unless-stopped
+
+  app:
+    build: .
+    # Tagged with the version, never only latest, so the previous image stays available.
+    image: doc-assistant:${APP_VERSION:-0.1.0}
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/docassistant
+    depends_on:
+      db:
+        condition: service_healthy
+    # Sized for ingestion.concurrency=1: the service, one extracting worker and one abandoned extraction
+    # (u3 infrastructure-specification §1). INGESTION_CONCURRENCY=2 needs about 2.2 GB (2304m).
+    mem_limit: 1536m
+    ports:
+      - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

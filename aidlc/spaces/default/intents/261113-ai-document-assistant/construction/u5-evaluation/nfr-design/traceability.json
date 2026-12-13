@@ -1,0 +1,34 @@
+{
+  "stage": "nfr-design",
+  "unit": "u5-evaluation",
+  "upstream_ids": [
+    "NFR1.15", "NFR1.16", "NFR2.7", "NFR2.8", "NFR3.7", "NFR3.8", "NFR4.1",
+    "NFR7.18", "NFR7.19", "NFR7.20", "NFR7.21", "NFR8.22", "NFR8.23",
+    "NFR9.2", "NFR9.3", "NFR10.2", "NFR11.2",
+    "NFR12.19", "NFR12.20", "NFR12.21", "NFR12.22", "NFR12.23"
+  ],
+  "coverage": [
+    { "id": "NFR1.15", "status": "OK", "target": "QuestionRunner with an injected monotonic clock, and Percentiles (logical-components.md)" },
+    { "id": "NFR1.16", "status": "OK", "target": "timed window holds only send and the bounded body read; 0.25 s overhead bound (security-design section 7)" },
+    { "id": "NFR2.7", "status": "OK", "target": "ServiceClient is the only class that opens a connection; build test on imports (security-design section 2)" },
+    { "id": "NFR2.8", "status": "OK", "target": "authored text committed beside each generated PDF (security-design section 6)" },
+    { "id": "NFR3.7", "status": "OK", "target": "CitationScorer, table-driven (logical-components.md)" },
+    { "id": "NFR3.8", "status": "OK", "target": "SampleTextCheck and CaseFile run before any call and in the module's own tests (logical-components.md)" },
+    { "id": "NFR4.1", "status": "OK", "target": "VerdictCalculator (logical-components.md)" },
+    { "id": "NFR7.18", "status": "OK", "target": "client built once from BASE_URL with redirects off (security-design section 2)" },
+    { "id": "NFR7.19", "status": "OK", "target": "ApiKey masks its text form; settings errors name the setting only (security-design section 1)" },
+    { "id": "NFR7.20", "status": "OK", "target": "key passed to the program by environment, not argument; no committed key (security-design sections 1 and 6)" },
+    { "id": "NFR7.21", "status": "OK", "target": "UploadedDocument type for delete; scope built from session entries; five-method client (security-design section 3)" },
+    { "id": "NFR8.22", "status": "OK", "target": "ReportPrinter takes only ids, enumerations and numbers; response reader drops free-text fields (security-design section 4)" },
+    { "id": "NFR8.23", "status": "OK", "target": "request ID forms eval-<tag>-<part>, at most 24 characters (security-design section 4)" },
+    { "id": "NFR9.2", "status": "OK", "target": "module build with JaCoCo floor (tech-stack-decisions.md; no runtime design needed)" },
+    { "id": "NFR9.3", "status": "OK", "target": "CitationScorer and Percentiles are pure parts with their own tests written first (logical-components.md)" },
+    { "id": "NFR10.2", "status": "OK", "target": "packages by feature: cases, samples, client, library, scoring, report, run (logical-components.md)" },
+    { "id": "NFR11.2", "status": "OK", "target": "RunSettings reads BASE_URL; ServiceClient takes the address (logical-components.md, security-design section 2)" },
+    { "id": "NFR12.19", "status": "OK", "target": "time limits set where ServiceClient is built (security-design section 5)" },
+    { "id": "NFR12.20", "status": "OK", "target": "bounded body reader at 1 MiB (security-design section 5)" },
+    { "id": "NFR12.21", "status": "OK", "target": "SampleGenerator writes identical bytes; regeneration test (security-design section 6)" },
+    { "id": "NFR12.22", "status": "OK", "target": "TopLevelGuard: cleanup, one safe line, exit 2 (security-design sections 4 and 5)" },
+    { "id": "NFR12.23", "status": "OK", "target": "a lost upload ends the run; the next run reuses the sample by the duplicate answer (security-design section 5)" }
+  ]
+}

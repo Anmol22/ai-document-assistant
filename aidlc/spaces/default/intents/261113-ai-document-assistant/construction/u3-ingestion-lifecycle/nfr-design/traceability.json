@@ -1,0 +1,170 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-ingestion-lifecycle",
+  "upstream_ids": [
+    "NFR1.8",
+    "NFR1.9",
+    "NFR1.10",
+    "NFR2.5",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR5.8",
+    "NFR6.7",
+    "NFR6.8",
+    "NFR6.9",
+    "NFR6.10",
+    "NFR6.11",
+    "NFR7.5",
+    "NFR7.6",
+    "NFR7.7",
+    "NFR7.8",
+    "NFR7.9",
+    "NFR8.11",
+    "NFR8.12",
+    "NFR8.13",
+    "NFR8.14",
+    "NFR8.15",
+    "NFR12.11",
+    "NFR12.12",
+    "NFR12.13",
+    "NFR5.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.8",
+      "status": "OK",
+      "target": "ordered upload path; 202-before-processing test; 2 s measured in Build and Test (performance-design §1)"
+    },
+    {
+      "id": "NFR1.9",
+      "status": "OK",
+      "target": "1 KB signature read; no row or file on rejection; framework spool interpretation (performance-design §1)"
+    },
+    {
+      "id": "NFR1.10",
+      "status": "OK",
+      "target": "single-table list on uploaded_at index with stored chunk_count (performance-design §2)"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "every on-disk copy inside uploadTempDir incl. multipart spool; no parser scratch (security-design §3)"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "outer frame catching Throwable with conditional markFailed (reliability-design §1)"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "StartupRecovery SmartLifecycle before web server and workers (reliability-design §4)"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "row lock in ready and delete transactions (reliability-design §2)"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "V2 fails loudly on duplicates; README precondition (reliability-design §6)"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "UUID queue; one PDF in memory per worker; heap budget (performance-design §3, scalability-design §1)"
+    },
+    {
+      "id": "NFR6.8",
+      "status": "OK",
+      "target": "checks between pages and batches; worst-case latency table (performance-design §5)"
+    },
+    {
+      "id": "NFR6.9",
+      "status": "OK",
+      "target": "IngestionQueue FIFO with concurrency workers (scalability-design §1)"
+    },
+    {
+      "id": "NFR6.10",
+      "status": "OK",
+      "target": "disk bound per queued document (scalability-design §2)"
+    },
+    {
+      "id": "NFR6.11",
+      "status": "OK",
+      "target": "single cascading delete on document_id-leading index (scalability-design §3)"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "UploadStore.pathFor(UUID) only, prefix check (security-design §1)"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "OK",
+      "target": "multipart limits derived from maxUploadSize; 413 mapping (security-design §4)"
+    },
+    {
+      "id": "NFR7.7",
+      "status": "OK",
+      "target": "PdfSignature over first 1,024 bytes (security-design §2)"
+    },
+    {
+      "id": "NFR7.8",
+      "status": "OK",
+      "target": "page, character and time limits with watchdog; mixed memory budget replaced (security-design §5, performance-design §3-§4, ADR-0006)"
+    },
+    {
+      "id": "NFR7.9",
+      "status": "OK",
+      "target": "partial unique index, insert-and-map 23505 (security-design §6)"
+    },
+    {
+      "id": "NFR8.11",
+      "status": "OK",
+      "target": "ID/count/constant-only fields; class-name-only errors (security-design §7, observability-design §1)"
+    },
+    {
+      "id": "NFR8.12",
+      "status": "OK",
+      "target": "lifecycle event table (observability-design §1)"
+    },
+    {
+      "id": "NFR8.13",
+      "status": "OK",
+      "target": "model.embed.retry and model.embed.failed (observability-design §1)"
+    },
+    {
+      "id": "NFR8.14",
+      "status": "OK",
+      "target": "recovery.interrupted and recovery.temp_swept (observability-design §1, reliability-design §4)"
+    },
+    {
+      "id": "NFR8.15",
+      "status": "OK",
+      "target": "extended LogSafetyIT with file-name and text sentinels (observability-design §2)"
+    },
+    {
+      "id": "NFR12.11",
+      "status": "OK",
+      "target": "INGESTION retry profile and stub-server tests (reliability-design §5)"
+    },
+    {
+      "id": "NFR12.12",
+      "status": "OK",
+      "target": "QUERY profile unchanged for embedQuery (reliability-design §5)"
+    },
+    {
+      "id": "NFR12.13",
+      "status": "OK",
+      "target": "timeouts unchanged per ADR-008 (reliability-design §5)"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "u1 forward-only migration rule; V2 is a new forward-only Flyway migration (reliability-design §6)"
+    }
+  ]
+}

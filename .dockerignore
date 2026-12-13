@@ -1,0 +1,15 @@
+# Only the build inputs go into the image build context.
+target/
+.git/
+.idea/
+.vscode/
+.claude/
+.aidlc/
+aidlc/
+docs/
+samples/
+evaluation/
+scripts/
+.env
+.env.*
+*.log

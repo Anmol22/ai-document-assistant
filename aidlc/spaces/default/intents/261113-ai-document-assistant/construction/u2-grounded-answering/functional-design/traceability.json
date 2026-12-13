@@ -1,0 +1,45 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-grounded-answering",
+  "upstream_ids": [
+    "AC1.2.1", "AC1.2.2", "AC1.2.3",
+    "AC1.3.1", "AC1.3.2", "AC1.3.3",
+    "AC1.4.1", "AC1.4.2", "AC1.4.3", "AC1.4.4",
+    "AC1.5.1", "AC1.5.2",
+    "AC1.6.1", "AC1.6.2", "AC1.6.3",
+    "AC1.7.1", "AC1.7.2",
+    "AC1.8.1", "AC1.8.2", "AC1.8.3"
+  ],
+  "coverage": [
+    { "id": "AC1.2.1", "status": "OK", "target": "BR7.5, BR7.6, BR8.7" },
+    { "id": "AC1.2.2", "status": "OK", "target": "BR8.2, BR8.7" },
+    { "id": "AC1.2.3", "status": "OK", "target": "BR8.2, BR8.4, BR8.7" },
+    { "id": "AC1.3.1", "status": "OK", "target": "BR8.3, BR8.5" },
+    { "id": "AC1.3.2", "status": "OK", "target": "BR8.4" },
+    { "id": "AC1.3.3", "status": "OK", "target": "BR8.6" },
+    { "id": "AC1.4.1", "status": "OK", "target": "BR7.2, BR7.4" },
+    { "id": "AC1.4.2", "status": "OK", "target": "BR7.4" },
+    { "id": "AC1.4.3", "status": "OK", "target": "BR7.1" },
+    { "id": "AC1.4.4", "status": "OK", "target": "BR7.2, BR7.3" },
+    { "id": "AC1.5.1", "status": "OK", "target": "BR7.3, BR8.7" },
+    { "id": "AC1.5.2", "status": "OK", "target": "BR7.2, BR7.3" },
+    { "id": "AC1.6.1", "status": "OK", "target": "BR6.1" },
+    { "id": "AC1.6.2", "status": "OK", "target": "BR6.2" },
+    { "id": "AC1.6.3", "status": "OK", "target": "BR6.4" },
+    { "id": "AC1.7.1", "status": "OK", "target": "BR8.1, BR8.3, BR8.4" },
+    { "id": "AC1.7.2", "status": "OK", "target": "BR8.1" },
+    { "id": "AC1.8.1", "status": "OK", "target": "BR9.1" },
+    { "id": "AC1.8.2", "status": "OK", "target": "BR9.1, BR9.2" },
+    { "id": "AC1.8.3", "status": "OK", "target": "BR9.3" }
+  ],
+  "reverse": [
+    { "id": "BR4.1", "status": "N/A", "target": "u1-skeleton rule referenced for context; owned and traced by u1" },
+    { "id": "BR4.2", "status": "N/A", "target": "u1-skeleton rule extended by BR8.1; owned and traced by u1" },
+    { "id": "BR4.3", "status": "N/A", "target": "u1-skeleton rule extended by BR8.6; owned and traced by u1" },
+    { "id": "BR4.4", "status": "N/A", "target": "u1-skeleton rule superseded by BR8.2-BR8.5; owned and traced by u1" },
+    { "id": "BR4.5", "status": "N/A", "target": "u1-skeleton rule kept unchanged; owned and traced by u1" },
+    { "id": "BR6.3", "status": "N/A", "target": "documentIds edge cases decided in functional-design Q4 (FR4.1, FR4.2)" },
+    { "id": "BR6.5", "status": "N/A", "target": "log and message safety from FR6.3 and contract C2 rules" },
+    { "id": "BR10.1", "status": "N/A", "target": "observability rule from FR6.3, NFR8 and RA-Q3" }
+  ]
+}

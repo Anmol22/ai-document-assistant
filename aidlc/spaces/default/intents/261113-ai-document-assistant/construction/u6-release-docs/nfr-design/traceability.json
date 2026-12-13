@@ -1,0 +1,29 @@
+{
+  "stage": "nfr-design",
+  "unit": "u6-release-docs",
+  "upstream_ids": [
+    "NFR2.9", "NFR5.9", "NFR5.10", "NFR5.11",
+    "NFR7.22", "NFR7.23", "NFR7.24", "NFR7.25", "NFR7.26",
+    "NFR8.24", "NFR9.4", "NFR10.3", "NFR11.3", "NFR11.4",
+    "NFR12.24", "NFR12.25", "NFR12.26"
+  ],
+  "coverage": [
+    { "id": "NFR2.9", "status": "OK", "target": "ReleaseSafetyTest (security-design.md section 6)" },
+    { "id": "NFR5.9", "status": "OK", "target": "backup design (section 3) and ReleaseScriptShapeTest" },
+    { "id": "NFR5.10", "status": "OK", "target": "ReleaseSafetyTest forbidden commands (section 6)" },
+    { "id": "NFR5.11", "status": "OK", "target": "step 0 and step 3 (section 1)" },
+    { "id": "NFR7.22", "status": "OK", "target": "backup folder and ignore files (section 3), ReleaseConfigTest" },
+    { "id": "NFR7.23", "status": "OK", "target": "secrets and output (section 2), ReleaseSafetyTest" },
+    { "id": "NFR7.24", "status": "OK", "target": "compose port test (section 4), ReleaseConfigTest" },
+    { "id": "NFR7.25", "status": "OK", "target": "ReleaseConfigTest placeholder check (section 6)" },
+    { "id": "NFR7.26", "status": "OK", "target": "smoke script change (section 5), ReleaseSafetyTest" },
+    { "id": "NFR8.24", "status": "OK", "target": "output rules (sections 1 and 2)" },
+    { "id": "NFR9.4", "status": "OK", "target": "the four root-build test classes (section 6)" },
+    { "id": "NFR10.3", "status": "OK", "target": "ReleaseScriptShapeTest step-banner comparison (section 6)" },
+    { "id": "NFR11.3", "status": "OK", "target": "BaseUrl argument, README plan (sections 1 and 7)" },
+    { "id": "NFR11.4", "status": "OK", "target": "README plan (section 7), ReadmeTest" },
+    { "id": "NFR12.24", "status": "OK", "target": "step table and exit codes (section 1)" },
+    { "id": "NFR12.25", "status": "OK", "target": "step 0 preconditions (section 1)" },
+    { "id": "NFR12.26", "status": "OK", "target": "step 4 readiness deadline (section 1)" }
+  ]
+}

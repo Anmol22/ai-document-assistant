@@ -1,0 +1,21 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-skeleton",
+  "version": 1,
+  "writes": [
+    { "path": ".gitignore" },
+    { "path": "pom.xml" },
+    { "path": "mvnw" },
+    { "path": "mvnw.cmd" },
+    { "path": ".mvn/" },
+    { "path": "Dockerfile" },
+    { "path": ".dockerignore" },
+    { "path": "docker-compose.yml" },
+    { "path": ".env.example" },
+    { "path": "scripts/" },
+    { "path": "docs/adr/" },
+    { "path": "samples/" },
+    { "path": "src/main/" },
+    { "path": "src/test/" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-evaluation",
+  "upstream_ids": [
+    "NFR1.15", "NFR1.16", "NFR2.7", "NFR2.8", "NFR3.7", "NFR3.8", "NFR4.1",
+    "NFR7.18", "NFR7.19", "NFR7.20", "NFR7.21", "NFR8.22", "NFR8.23",
+    "NFR9.2", "NFR9.3", "NFR10.2", "NFR11.2",
+    "NFR12.19", "NFR12.20", "NFR12.21", "NFR12.22", "NFR12.23"
+  ],
+  "coverage": [
+    { "id": "NFR1.15", "status": "OK", "target": "module unit tests with known timings (cicd-pipeline.md, module build steps)" },
+    { "id": "NFR1.16", "status": "OK", "target": "module unit tests against a fake service with a fixed delay (cicd-pipeline.md, module build steps)" },
+    { "id": "NFR2.7", "status": "OK", "target": "build test on imports and dependencies (cicd-pipeline.md, build tests)" },
+    { "id": "NFR2.8", "status": "N/A", "target": "content authored in the repository; reviewed at Code Generation; no infrastructure" },
+    { "id": "NFR3.7", "status": "OK", "target": "CitationScorer table tests in the module build (cicd-pipeline.md)" },
+    { "id": "NFR3.8", "status": "OK", "target": "data tests in the module build (cicd-pipeline.md)" },
+    { "id": "NFR4.1", "status": "OK", "target": "VerdictCalculator boundary tests in the module build (cicd-pipeline.md)" },
+    { "id": "NFR7.18", "status": "OK", "target": "ServiceClient tests with a redirecting fake service (cicd-pipeline.md)" },
+    { "id": "NFR7.19", "status": "OK", "target": "sentinel-key tests over every output path (cicd-pipeline.md)" },
+    { "id": "NFR7.20", "status": "OK", "target": "run scripts pass the key by environment; build test for committed keys (cicd-pipeline.md, evaluation command and secrets)" },
+    { "id": "NFR7.21", "status": "OK", "target": "LibrarySession tests with an unrelated and a reused document (cicd-pipeline.md)" },
+    { "id": "NFR8.22", "status": "OK", "target": "ReportPrinter free-text sentinel tests (cicd-pipeline.md)" },
+    { "id": "NFR8.23", "status": "OK", "target": "ServiceClient header and request ID form tests (cicd-pipeline.md)" },
+    { "id": "NFR9.2", "status": "OK", "target": "JaCoCo floor in the module build (cicd-pipeline.md, coverage floor)" },
+    { "id": "NFR9.3", "status": "OK", "target": "tests written first, listed first in the module build (cicd-pipeline.md)" },
+    { "id": "NFR10.2", "status": "OK", "target": "Spotless in the module build (cicd-pipeline.md, format check)" },
+    { "id": "NFR11.2", "status": "OK", "target": "BASE_URL passed through the run scripts (cicd-pipeline.md, evaluation command)" },
+    { "id": "NFR12.19", "status": "OK", "target": "ServiceClient time-limit tests including a stalled body (cicd-pipeline.md)" },
+    { "id": "NFR12.20", "status": "OK", "target": "ServiceClient 1 MiB cap test (cicd-pipeline.md)" },
+    { "id": "NFR12.21", "status": "OK", "target": "regeneration byte-comparison test (cicd-pipeline.md, data tests)" },
+    { "id": "NFR12.22", "status": "OK", "target": "TopLevelGuard injected-failure tests (cicd-pipeline.md)" },
+    { "id": "NFR12.23", "status": "OK", "target": "LibrarySession lost-upload test (cicd-pipeline.md)" }
+  ]
+}

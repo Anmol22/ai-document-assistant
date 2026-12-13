@@ -1,0 +1,19 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u3-ingestion-lifecycle",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "NFR1.8, NFR1.9, NFR1.10" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.5" },
+    { "id": "NFR3", "status": "N/A", "target": "answer correctness is u2's; u3 keeps page-bound chunks unchanged from u1" },
+    { "id": "NFR4", "status": "N/A", "target": "answered-rate measurement delivered by u5-evaluation" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.5, NFR5.6, NFR5.7, NFR5.8" },
+    { "id": "NFR6", "status": "OK", "target": "NFR6.7, NFR6.8, NFR6.9, NFR6.10, NFR6.11" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.5, NFR7.6, NFR7.7, NFR7.8, NFR7.9" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.11, NFR8.12, NFR8.13, NFR8.14, NFR8.15" },
+    { "id": "NFR9", "status": "N/A", "target": "coverage floor enforced build-wide by u1 NFR9.1" },
+    { "id": "NFR10", "status": "N/A", "target": "formatting enforced build-wide by u1 NFR10.1" },
+    { "id": "NFR11", "status": "N/A", "target": "new settings are external configuration only; documented in .env.example (u6)" },
+    { "id": "NFR12", "status": "OK", "target": "NFR12.11, NFR12.12, NFR12.13" }
+  ]
+}

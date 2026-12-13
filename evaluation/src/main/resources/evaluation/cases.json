@@ -1,0 +1,197 @@
+{
+  "warmUp": {
+    "question": "Where is the community garden and how many households share it?"
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "question": "How much does it cost a household to join the community garden for a year?",
+      "answerable": true,
+      "expectedFile": "community-garden-handbook.pdf",
+      "expectedPage": 2,
+      "factPhrase": "the membership fee is 42 dollars"
+    },
+    {
+      "id": "E02",
+      "question": "During which hours of the day am I allowed to use a hose on my garden bed?",
+      "answerable": true,
+      "expectedFile": "community-garden-handbook.pdf",
+      "expectedPage": 3,
+      "factPhrase": "only before 9 in the morning or after 6 in the evening"
+    },
+    {
+      "id": "E03",
+      "question": "How often does the volunteer team mix over the compost pile?",
+      "answerable": true,
+      "expectedFile": "community-garden-handbook.pdf",
+      "expectedPage": 4,
+      "factPhrase": "turns the heap every second Saturday"
+    },
+    {
+      "id": "E04",
+      "question": "How do I tell the other members that a spade in the shed is damaged?",
+      "answerable": true,
+      "expectedFile": "community-garden-handbook.pdf",
+      "expectedPage": 5,
+      "factPhrase": "writing on the repair board inside the door"
+    },
+    {
+      "id": "E05",
+      "question": "What is expected of a gardener who cannot come to the last workday of the autumn?",
+      "answerable": true,
+      "expectedFile": "community-garden-handbook.pdf",
+      "expectedPage": 6,
+      "factPhrase": "two hours of help at the spring opening"
+    },
+    {
+      "id": "E06",
+      "question": "How warm should the house be kept while everyone is asleep?",
+      "answerable": true,
+      "expectedFile": "home-energy-guide.pdf",
+      "expectedPage": 2,
+      "factPhrase": "cool to 16 degrees at night"
+    },
+    {
+      "id": "E07",
+      "question": "How much of the warmth can heavy curtains stop from escaping through the glass?",
+      "answerable": true,
+      "expectedFile": "home-energy-guide.pdf",
+      "expectedPage": 3,
+      "factPhrase": "cut heat loss through windows by up to a quarter"
+    },
+    {
+      "id": "E08",
+      "question": "What power of LED light gives the same brightness as an old sixty watt bulb?",
+      "answerable": true,
+      "expectedFile": "home-energy-guide.pdf",
+      "expectedPage": 4,
+      "factPhrase": "LED lamp of 8 watts"
+    },
+    {
+      "id": "E09",
+      "question": "What temperature should I set for the hot water tank at home?",
+      "answerable": true,
+      "expectedFile": "home-energy-guide.pdf",
+      "expectedPage": 5,
+      "factPhrase": "water heater down to 55 degrees"
+    },
+    {
+      "id": "E10",
+      "question": "What sum does the city pay back to a homeowner for improving the insulation in the loft?",
+      "answerable": true,
+      "expectedFile": "home-energy-guide.pdf",
+      "expectedPage": 6,
+      "factPhrase": "rebate of 120 dollars"
+    },
+    {
+      "id": "E11",
+      "question": "At what hour does the public library close on Saturday afternoons?",
+      "answerable": true,
+      "expectedFile": "library-visitor-guide.pdf",
+      "expectedPage": 1,
+      "factPhrase": "On Saturdays the doors close at 4"
+    },
+    {
+      "id": "E12",
+      "question": "How many things can one reader have out on loan at the same time?",
+      "answerable": true,
+      "expectedFile": "library-visitor-guide.pdf",
+      "expectedPage": 2,
+      "factPhrase": "up to 12 items at once"
+    },
+    {
+      "id": "E13",
+      "question": "Is there a ceiling on the charge for returning one book late?",
+      "answerable": true,
+      "expectedFile": "library-visitor-guide.pdf",
+      "expectedPage": 3,
+      "factPhrase": "capped at 3 dollars"
+    },
+    {
+      "id": "E14",
+      "question": "How long will a reserved study room wait for me if I turn up late?",
+      "answerable": true,
+      "expectedFile": "library-visitor-guide.pdf",
+      "expectedPage": 4,
+      "factPhrase": "held for ten minutes after the booked start"
+    },
+    {
+      "id": "E15",
+      "question": "What do I pay for each sheet I print from the public computers?",
+      "answerable": true,
+      "expectedFile": "library-visitor-guide.pdf",
+      "expectedPage": 5,
+      "factPhrase": "Printing costs 10 cents a page"
+    },
+    {
+      "id": "E16",
+      "question": "What is the latest time of day to begin a walk on the ridge in the warm months?",
+      "answerable": true,
+      "expectedFile": "trail-safety-notes.pdf",
+      "expectedPage": 1,
+      "factPhrase": "leave the trailhead by 2 in the afternoon at the latest"
+    },
+    {
+      "id": "E17",
+      "question": "How much should a hiker bring to drink for each hour on the trail?",
+      "answerable": true,
+      "expectedFile": "trail-safety-notes.pdf",
+      "expectedPage": 2,
+      "factPhrase": "half a litre of water for every hour of walking"
+    },
+    {
+      "id": "E18",
+      "question": "What should I do if a storm starts to rumble while I am up high on the ridge?",
+      "answerable": true,
+      "expectedFile": "trail-safety-notes.pdf",
+      "expectedPage": 3,
+      "factPhrase": "move off the ridge at once"
+    },
+    {
+      "id": "E19",
+      "question": "How should I behave when I come across a large bear on the path?",
+      "answerable": true,
+      "expectedFile": "trail-safety-notes.pdf",
+      "expectedPage": 4,
+      "factPhrase": "speak in a low voice and back away slowly"
+    },
+    {
+      "id": "E20",
+      "question": "Which telephone number reaches the rescue staff when a hiker is injured?",
+      "answerable": true,
+      "expectedFile": "trail-safety-notes.pdf",
+      "expectedPage": 5,
+      "factPhrase": "the park rescue line, which is 555-0199"
+    },
+    {
+      "id": "U01",
+      "question": "Does the community garden allow members to keep chickens or other poultry?",
+      "answerable": false,
+      "factPhrase": "chickens"
+    },
+    {
+      "id": "U02",
+      "question": "How many solar panels should a typical family house put on its roof?",
+      "answerable": false,
+      "factPhrase": "solar panels"
+    },
+    {
+      "id": "U03",
+      "question": "Can I borrow a ukulele or other musical instruments from the library?",
+      "answerable": false,
+      "factPhrase": "musical instruments"
+    },
+    {
+      "id": "U04",
+      "question": "How much does it cost to rent a mountain bike for the Cedar Ridge trails?",
+      "answerable": false,
+      "factPhrase": "mountain bike"
+    },
+    {
+      "id": "U05",
+      "question": "What rebate does the city give for installing a heat pump?",
+      "answerable": false,
+      "factPhrase": "heat pump"
+    }
+  ]
+}

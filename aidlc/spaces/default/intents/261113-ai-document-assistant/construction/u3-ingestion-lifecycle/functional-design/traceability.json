@@ -1,0 +1,43 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-ingestion-lifecycle",
+  "upstream_ids": ["AC2.3.1", "AC2.3.2", "AC2.4.1", "AC2.4.2", "AC2.4.3", "AC2.5.1", "AC2.5.2", "AC2.5.3", "AC2.6.1", "AC2.6.2", "AC2.7.1", "AC2.7.2", "AC2.8.1", "AC2.8.2", "AC2.8.3", "AC2.9.1", "AC2.9.2", "AC3.1.1", "AC3.1.2", "AC3.2.1", "AC3.2.2", "AC3.3.1", "AC3.3.2"],
+  "coverage": [
+    { "id": "AC2.3.1", "status": "OK", "target": "BR11.3, BR11.4" },
+    { "id": "AC2.3.2", "status": "OK", "target": "BR11.1" },
+    { "id": "AC2.4.1", "status": "OK", "target": "BR11.2" },
+    { "id": "AC2.4.2", "status": "OK", "target": "BR11.2" },
+    { "id": "AC2.4.3", "status": "OK", "target": "BR11.2" },
+    { "id": "AC2.5.1", "status": "OK", "target": "BR12.1, BR12.3" },
+    { "id": "AC2.5.2", "status": "OK", "target": "BR12.2" },
+    { "id": "AC2.5.3", "status": "OK", "target": "BR12.1" },
+    { "id": "AC2.6.1", "status": "OK", "target": "BR13.4" },
+    { "id": "AC2.6.2", "status": "OK", "target": "BR13.4" },
+    { "id": "AC2.7.1", "status": "OK", "target": "BR13.5" },
+    { "id": "AC2.7.2", "status": "OK", "target": "BR13.5, BR13.7" },
+    { "id": "AC2.8.1", "status": "OK", "target": "BR13.6" },
+    { "id": "AC2.8.2", "status": "OK", "target": "BR13.6, BR13.7, BR13.8" },
+    { "id": "AC2.8.3", "status": "OK", "target": "BR13.3" },
+    { "id": "AC2.9.1", "status": "OK", "target": "BR14.1" },
+    { "id": "AC2.9.2", "status": "OK", "target": "BR12.2, BR14.1" },
+    { "id": "AC3.1.1", "status": "OK", "target": "BR15.1" },
+    { "id": "AC3.1.2", "status": "OK", "target": "BR15.1" },
+    { "id": "AC3.2.1", "status": "OK", "target": "BR15.2" },
+    { "id": "AC3.2.2", "status": "OK", "target": "BR15.2" },
+    { "id": "AC3.3.1", "status": "OK", "target": "BR15.4" },
+    { "id": "AC3.3.2", "status": "OK", "target": "BR15.3" }
+  ],
+  "reverse": [
+    { "id": "BR13.1", "status": "N/A", "target": "pending-upload storage decided in functional-design Q1 (supports FR1.1, FR2.11)" },
+    { "id": "BR13.2", "status": "N/A", "target": "temp-file cleanup decided in functional-design Q1" },
+    { "id": "BR14.2", "status": "N/A", "target": "temp-directory sweep at startup, functional-design Q1" },
+    { "id": "BR15.5", "status": "N/A", "target": "log safety from FR6.3 and the project rule" },
+    { "id": "BR1.1", "status": "N/A", "target": "u1-skeleton rule referenced for context" },
+    { "id": "BR1.3", "status": "N/A", "target": "u1-skeleton rule referenced for context" },
+    { "id": "BR2.1", "status": "N/A", "target": "u1-skeleton rule referenced for context" },
+    { "id": "BR2.2", "status": "N/A", "target": "u1-skeleton rule referenced for context" },
+    { "id": "BR2.4", "status": "N/A", "target": "u1-skeleton rule referenced for context" },
+    { "id": "BR3.1", "status": "N/A", "target": "u1-skeleton rule referenced for context" },
+    { "id": "BR3.2", "status": "N/A", "target": "u1-skeleton rule referenced for context" }
+  ]
+}

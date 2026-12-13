@@ -1,0 +1,30 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-skeleton",
+  "upstream_ids": ["NFR1.1", "NFR1.3", "NFR12.1", "NFR12.3", "NFR1.2", "NFR12.2", "NFR3.1", "NFR8.1", "NFR2.1", "NFR2.3", "NFR7.1", "NFR7.2", "NFR7.3", "NFR6.1", "NFR6.3", "NFR6.2", "NFR5.1", "NFR5.3", "NFR11.1", "NFR12.4", "NFR12.5", "NFR5.2", "NFR2.2"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "app stdout logs via Compose JSON-file driver (monitoring-design)" },
+    { "id": "NFR1.2", "status": "N/A", "target": "application call-count behaviour; no infrastructure needed" },
+    { "id": "NFR1.3", "status": "N/A", "target": "prompt-size bound is application logic; no infrastructure needed" },
+    { "id": "NFR12.1", "status": "OK", "target": "LM Studio on host:1234 reached via host.docker.internal; timeouts set by app config from .env" },
+    { "id": "NFR12.2", "status": "OK", "target": "LM Studio embeddings endpoint on host; timeout from .env" },
+    { "id": "NFR12.3", "status": "N/A", "target": "measurement rule, no infrastructure; p95 measured by u5" },
+    { "id": "NFR3.1", "status": "N/A", "target": "citation construction is application logic" },
+    { "id": "NFR8.1", "status": "OK", "target": "bounded JSON-file log driver; code-only failure reasons (monitoring-design)" },
+    { "id": "NFR2.1", "status": "OK", "target": "LM Studio base URLs only from .env; no defaults in image (infrastructure-specification)" },
+    { "id": "NFR2.2", "status": "OK", "target": "host.docker.internal + host-gateway mapping on the allow-list (infrastructure-specification Networking)" },
+    { "id": "NFR2.3", "status": "OK", "target": "ArchUnit rules run in pipeline stage 1 (cicd-pipeline)" },
+    { "id": "NFR7.1", "status": "OK", "target": "API key supplied via .env env_file (infrastructure-specification Configuration)" },
+    { "id": "NFR7.2", "status": "OK", "target": ".env gitignored, .env.example committed, no secrets in image (cicd-pipeline Secrets)" },
+    { "id": "NFR7.3", "status": "N/A", "target": "file-name handling is application logic" },
+    { "id": "NFR6.1", "status": "N/A", "target": "executor sizing is application config" },
+    { "id": "NFR6.2", "status": "OK", "target": "pgvector/pgvector image with HNSW index via Flyway (Infrastructure Services)" },
+    { "id": "NFR6.3", "status": "N/A", "target": "batch size is application config" },
+    { "id": "NFR5.1", "status": "OK", "target": "named pgdata volume (infrastructure-specification Storage)" },
+    { "id": "NFR5.2", "status": "N/A", "target": "transaction boundary is application logic on the single PostgreSQL instance" },
+    { "id": "NFR5.3", "status": "OK", "target": "Flyway migrations run by app at startup against db service" },
+    { "id": "NFR11.1", "status": "OK", "target": "same Compose file + different .env for a shared host (Environments)" },
+    { "id": "NFR12.4", "status": "N/A", "target": "retry policy is application logic" },
+    { "id": "NFR12.5", "status": "OK", "target": "db healthcheck + depends_on service_healthy before app startup checks (Health ordering)" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-skeleton",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR12.1", "NFR12.2", "NFR12.3", "NFR2.1", "NFR2.3", "NFR7.1", "NFR7.2", "NFR8.1", "NFR7.3", "NFR2.2", "NFR3.1", "NFR6.1", "NFR6.2", "NFR6.3", "NFR5.1", "NFR5.2", "NFR5.3", "NFR11.1", "NFR12.4", "NFR12.5"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "monotonic-clock timing log on question.completed (performance-design)" },
+    { "id": "NFR1.2", "status": "OK", "target": "single embed + single chat call, counting-fake test (performance-design)" },
+    { "id": "NFR1.3", "status": "OK", "target": "prompt bounded by topK x (chunkSize + 200) (performance-design)" },
+    { "id": "NFR12.1", "status": "OK", "target": "chat request factory: 5 s connect, 30 s read (performance-design)" },
+    { "id": "NFR12.2", "status": "OK", "target": "embedding request factory: 5 s connect, 60 s read (performance-design)" },
+    { "id": "NFR12.3", "status": "OK", "target": "no server-side deadline; p95 measured by u5 (performance-design)" },
+    { "id": "NFR2.1", "status": "OK", "target": "ModelGatewayProperties without default base URL + ModelEndpointGuard (security-design §1)" },
+    { "id": "NFR2.2", "status": "OK", "target": "ModelEndpointGuard host allow-list check at startup (security-design §1)" },
+    { "id": "NFR2.3", "status": "OK", "target": "ArchUnit: model and HTTP client types only in gateway (security-design §1)" },
+    { "id": "NFR3.1", "status": "OK", "target": "citations from stored metadata only; delimited sources (security-design §5)" },
+    { "id": "NFR7.1", "status": "OK", "target": "ApiKeyFilter on /api/** with constant-time compare; startup key check (security-design §2)" },
+    { "id": "NFR7.2", "status": "OK", "target": "env-only secrets, .env gitignored, .env.example placeholders (security-design §3)" },
+    { "id": "NFR7.3", "status": "OK", "target": "in-memory upload, file name stored as data only (security-design §4)" },
+    { "id": "NFR8.1", "status": "OK", "target": "ID-only log parameters, text-free toString, sentinel log-capture test (security-design §6, observability-design)" },
+    { "id": "NFR6.1", "status": "OK", "target": "ingestionExecutor with configurable concurrency (scalability-design)" },
+    { "id": "NFR6.2", "status": "OK", "target": "HNSW vector_cosine_ops index in baseline migration (scalability-design)" },
+    { "id": "NFR6.3", "status": "OK", "target": "embedding batches of 32 per gateway call (scalability-design)" },
+    { "id": "NFR5.1", "status": "OK", "target": "named pgdata volume; stateless service (reliability-design)" },
+    { "id": "NFR5.2", "status": "OK", "target": "@Transactional completeIngestion with row lock (reliability-design)" },
+    { "id": "NFR5.3", "status": "OK", "target": "Flyway forward-only migrations at startup (reliability-design)" },
+    { "id": "NFR11.1", "status": "OK", "target": "@ConfigurationProperties from environment; .env.example lists every key (reliability-design)" },
+    { "id": "NFR12.4", "status": "OK", "target": "retry connection errors only, capped backoff; ModelUnavailableException (reliability-design)" },
+    { "id": "NFR12.5", "status": "OK", "target": "StartupChecks probe dimension + stored embedding model comparison (reliability-design)" }
+  ]
+}

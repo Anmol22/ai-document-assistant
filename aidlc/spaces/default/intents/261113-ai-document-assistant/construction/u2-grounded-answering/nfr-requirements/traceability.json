@@ -1,0 +1,19 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u2-grounded-answering",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "NFR1.4, NFR1.5, NFR1.6, NFR1.7" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.4" },
+    { "id": "NFR3", "status": "OK", "target": "NFR3.2, NFR3.3, NFR3.4, NFR3.5, NFR3.6" },
+    { "id": "NFR4", "status": "N/A", "target": "answered-rate measurement delivered by u5-evaluation" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.4" },
+    { "id": "NFR6", "status": "OK", "target": "NFR6.4, NFR6.5, NFR6.6" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.4" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.5, NFR8.6, NFR8.7, NFR8.8, NFR8.9, NFR8.10" },
+    { "id": "NFR9", "status": "N/A", "target": "coverage floor and test-first ordering already enforced build-wide by u1 NFR9.1; u2 marks its test-first rules in security-requirements.md" },
+    { "id": "NFR10", "status": "N/A", "target": "formatting and packaging already enforced build-wide by u1 NFR10.1" },
+    { "id": "NFR11", "status": "N/A", "target": "u2 adds settings to external configuration only; portability is delivered by u1 NFR11.1 and u6-release-docs" },
+    { "id": "NFR12", "status": "OK", "target": "NFR12.6, NFR12.7, NFR12.8, NFR12.9, NFR12.10" }
+  ]
+}

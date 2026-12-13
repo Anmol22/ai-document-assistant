@@ -1,0 +1,116 @@
+# Every host-specific setting comes from the environment (see .env.example).
+# URLs, the API key and the model names have NO default: an empty value fails startup
+# with an error that names the missing setting (NFR2.1, NFR11.1, BR5.1, BR5.3).
+spring:
+  application:
+    name: doc-assistant
+  datasource:
+    url: ${DB_URL:}
+    username: ${DB_USER:}
+    password: ${DB_PASSWORD:}
+  flyway:
+    locations: classpath:db/migration
+  ai:
+    # Spring AI's own OpenAI auto-configuration is switched off: the only model clients
+    # are the ones the gateway builds from validated, allow-listed base URLs (NFR2.1).
+    model:
+      chat: none
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
+  # The multipart limits are not set here: IngestionWebConfiguration derives them from
+  # ingestion.max-upload-size and spools to <ingestion.upload-temp-dir>/multipart (u3 BR11.2).
+  mvc:
+    # Resolved-exception messages can quote request content (for example a rejected question),
+    # so the other resolvers never log them either (NFR8.1).
+    log-resolved-exception: false
+
+logging:
+  # The request ID is in the logging context for the length of a request; lines outside a request show "-" (u4 BR17.2).
+  pattern:
+    level: "%5p [%X{requestId:--}]"
+  level:
+    # DefaultHandlerExceptionResolver warn-logs exception messages by itself, and a validation
+    # message quotes the rejected value (for example question text). Never log those (NFR8.1).
+    org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver: ERROR
+    # At DEBUG these log exception messages too: a JSON binding error quotes the rejected value (for
+    # example a non-UUID document ID) and a validation error its rejected field (u2 NFR8.10). They stay
+    # at INFO even when the root logger is at DEBUG.
+    org.springframework.web.servlet.mvc.method.annotation: INFO
+    org.springframework.web.servlet.mvc.annotation: INFO
+    org.springframework.web.method: INFO
+
+server:
+  port: 8080
+
+gateway:
+  chat-base-url: ${CHAT_BASE_URL:}
+  embedding-base-url: ${EMBEDDING_BASE_URL:}
+  chat-model: ${CHAT_MODEL:}
+  embedding-model: ${EMBEDDING_MODEL:}
+  embedding-dimension: ${EMBEDDING_DIMENSION:768}
+  allowed-hosts: ${ALLOWED_MODEL_HOSTS:localhost,127.0.0.1,host.docker.internal}
+  connect-timeout: ${MODEL_CONNECT_TIMEOUT:5s}
+  chat-timeout: ${MODEL_CHAT_TIMEOUT:30s}
+  embedding-timeout: ${MODEL_EMBEDDING_TIMEOUT:60s}
+  max-retries: ${MODEL_MAX_RETRIES:2}
+  initial-backoff: ${MODEL_INITIAL_BACKOFF:200ms}
+  max-backoff: ${MODEL_MAX_BACKOFF:400ms}
+  embedding-batch-size: 32
+  # A question's embedding has its own client and a short read timeout (u2 NFR12.6).
+  query-embedding-timeout: ${MODEL_QUERY_EMBEDDING_TIMEOUT:10s}
+  # One chat at a time; a question waits this long for its turn, then gets 429 LLM_BUSY (u2 ADR 0005).
+  chat-queue-wait: ${MODEL_CHAT_QUEUE_WAIT:20s}
+
+security:
+  api-key: ${API_KEY:}
+
+# The API description and Swagger UI (u4 BR16.5, BR16.6). The key typed into Swagger UI is never remembered.
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: false
+    # The packaged initializer defaults to a public sample API on another host; never reference it (NFR1.14).
+    disable-swagger-default-url: true
+  show-actuator: false
+
+# Public health endpoint (u4 BR18.3): the LM Studio result is reused for the cache window; each probe is time-limited.
+health:
+  cache-ttl: ${HEALTH_CACHE_TTL:10s}
+  probe-timeout: ${HEALTH_PROBE_TIMEOUT:2s}
+
+ingestion:
+  chunk-size: 1000
+  chunk-overlap: 150
+  # 1 or 2; 2 needs the app container's mem_limit raised to about 2.2 GB (infrastructure-specification §1).
+  concurrency: ${INGESTION_CONCURRENCY:1}
+  max-upload-size: ${INGESTION_MAX_UPLOAD_SIZE:50MB}
+  upload-temp-dir: ${INGESTION_UPLOAD_TEMP_DIR:${java.io.tmpdir}/docassistant-uploads}
+  # Hostile-PDF limits (docs/adr/0006-pdf-extraction-limits.md).
+  max-pages: ${INGESTION_MAX_PAGES:2000}
+  max-extracted-chars: ${INGESTION_MAX_EXTRACTED_CHARS:20000000}
+  extraction-timeout: ${INGESTION_EXTRACTION_TIMEOUT:5m}
+
+answering:
+  top-k: ${ANSWERING_TOP_K:5}
+  excerpt-length: 200
+  # Cosine similarity a chunk needs to become a source (u2 BR7.5); recalibrated from the evaluation run.
+  relevance-threshold: ${ANSWERING_RELEVANCE_THRESHOLD:0.55}
+  max-document-ids: ${ANSWERING_MAX_DOCUMENT_IDS:100}
+  # Per-query HNSW iterative-scan settings for filtered search (u2 ADR 0004).
+  search:
+    max-scan-tuples: ${ANSWERING_SEARCH_MAX_SCAN_TUPLES:200000}
+    ef-search: ${ANSWERING_SEARCH_EF_SEARCH:100}
