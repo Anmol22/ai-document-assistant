@@ -30,3 +30,4 @@ aidlc/diagnostics/
 .env
 target/
 *.log
+backups/
