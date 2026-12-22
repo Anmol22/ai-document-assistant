@@ -31,3 +31,6 @@ aidlc/diagnostics/
 target/
 *.log
 backups/
+# AI-DLC toolkit and session logs stay on the local machine, out of the public repo.
+.claude/
+aidlc/spaces/*/intents/*/audit/
