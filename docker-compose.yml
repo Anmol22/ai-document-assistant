@@ -4,6 +4,8 @@
 services:
   db:
     image: pgvector/pgvector:0.8.7-pg17
+    ports:
+      - "5433:5432"
     environment:
       POSTGRES_DB: docassistant
       POSTGRES_USER: ${DB_USER:?set DB_USER in .env}
